@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Welfare | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts Framework Integration -->
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 🌐 Global Navigation Header Component -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Aura Welfare</a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="campaign.html">Campaigns</a></li>
+            <li><a href="volunteer.html">Volunteer</a></li>
+            <li><a href="index.html#donate" class="nav-btn">Donate Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- 🌟 Strategic Hero Zone Element -->
+    <header class="hero">
+        <h1>Empowering Communities, Transforming Lives</h1>
+        <p>Join InAmigos Foundation in bridging developmental gaps through structured public welfare campaigns and real ground impact.</p>
+        <a href="#donate" class="submit-donation-btn" style="text-decoration:none; max-width:250px;">Support Our Mission</a>
+    </header>
+
+    <!-- 📊 Transparency Dashboard Section -->
+    <section class="section metrics-section">
+        <div class="metric-item">
+            <h2>85%</h2>
+            <p>Direct Field Resource Allocation</p>
+        </div>
+        <div class="metric-item">
+            <h2>15K+</h2>
+            <p>Nutritional Meals Served</p>
+        </div>
+        <div class="metric-item">
+            <h2>500+</h2>
+            <p>Active Verified Volunteers</p>
+        </div>
+    </section>
+
+    <!-- 💳 Frictionless Multi-Tier Donation Grid -->
+    <section id="donate" class="section">
+        <h2 class="section-title">Frictionless Giving Matrix</h2>
+        <div class="donation-container">
+            <div class="donation-grid">
+                <div class="donation-card" onclick="selectTier(this, 500)">
+                    <h3>₹500</h3>
+                    <p>Feeds an underserved child for a week.</p>
+                </div>
+                <div class="donation-card" onclick="selectTier(this, 1500)">
+                    <h3>₹1500</h3>
+                    <p>Supplies a full kit of school learning textbooks.</p>
+                </div>
+                <div class="donation-card" onclick="selectTier(this, 3000)">
+                    <h3>₹3000</h3>
+                    <p>Funds emergency localized primary health checkups.</p>
+                </div>
+            </div>
+            <input type="number" id="customAmount" class="custom-amount-input" placeholder="Or enter customized contribution amount (₹)">
+            <button class="submit-donation-btn" onclick="processPayment()">Proceed to Secure Donation Matrix</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 InAmigos Foundation.</p>
+    </footer>
+
+    <!-- Interactive Component Script Dynamic Behavior -->
+    <script>
+        function selectTier(card, amount) {
+            document.querySelectorAll('.donation-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            document.getElementById('customAmount').value = amount;
+        }
+        function processPayment() {
+            const finalAmt = document.getElementById('customAmount').value;
+            if(!finalAmt || finalAmt <= 0) {
+                alert('Please enter or select a valid target financial amount.');
+            } else {
+                alert('Redirecting to Secure Payment gateway instance for amount: ₹' + finalAmt);
+            }
+        }
+    </script>
+</body>
+</html>

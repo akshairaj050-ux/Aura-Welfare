@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Us | Aura Welfare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">Aura Welfare</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="campaign.html">Campaigns</a></li>
+            <li><a href="volunteer.html" class="active">Volunteer</a></li>
+            <li><a href="index.html#donate" class="nav-btn">Donate Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- 📝 Clean Structural Registration Form Component -->
+    <section class="section">
+        <h2 class="section-title">Volunteer Induction Portal</h2>
+        <div class="form-container">
+            <form id="volunteerForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" class="form-control" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="emailAddr">Email Address</label>
+                    <input type="email" id="emailAddr" class="form-control" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="phoneNum">Phone Number</label>
+                    <input type="tel" id="phoneNum" class="form-control" required placeholder="+91 XXXXX XXXXX">
+                </div>
+                <div class="form-group">
+                    <label for="domainSkill">Primary Domain Expertise</label>
+                    <select id="domainSkill" class="form-control" required>
+                        <option value="">Select Domain Expertise Field Tier</option>
+                        <option value="education">Field Education & Teaching</option>
+                        <option value="marketing">Social Media Marketing & PR</option>
+                        <option value="tech">Web Development & Figma UI Design</option>
+                        <option value="events">On-Ground Event Logistics Management</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-donation-btn">Submit Induction Application</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 InAmigos Foundation.</p>
+    </footer>
+
+    <script>
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('fullName').value;
+            alert('Thank you, ' + name + '! Your volunteer induction application has been recorded successfully.');
+            document.getElementById('volunteerForm').reset();
+        }
+    </script>
+</body>
+</html>
